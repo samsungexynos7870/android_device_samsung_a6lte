@@ -106,8 +106,8 @@ DEVICE_PACKAGE_OVERLAYS += \
     $(DEVICE_PATH)/overlay
 
 # Static biometric sensor RRO (fingerprint strength)
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/prebuilt/overlay/biometric-rro.apk:$(TARGET_COPY_OUT_PRODUCT)/overlay/biometric-rro.apk
+PRODUCT_PACKAGES += \
+    biometric-rro
 
 # Touch init
 # a6lte has no touch HAL; this fragment owns the boot-time AOD/DT2W writes.
