@@ -15,9 +15,3 @@
 # limitations under the License.
 
 import common
-
-def FullOTA_Assertions(info):
-  info.script.AppendExtra(
-      'assert((getprop("ro.boot.dynamic_partitions_retrofit") == "true" && '
-      'getprop("ro.boot.super_partition") == "SYSTEM") || '
-      'abort("Install a recovery with retrofit dynamic partition support first."));')
