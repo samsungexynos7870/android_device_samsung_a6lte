@@ -1,0 +1,5 @@
+# Kernel FM radio driver for the Broadcom BCM4345C5 combo chip.
+type fm_radio_device, dev_type;
+
+# The platform-signed FMRadio application (system_app) is the only client.
+allow system_app fm_radio_device:chr_file rw_file_perms;

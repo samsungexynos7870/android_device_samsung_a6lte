@@ -47,6 +47,15 @@ TARGET_OTA_ASSERT_DEVICE := a6lte,a6ltexx,a6ltextc,a6lteub
 # Bluetooth
 BOARD_HAVE_BLUETOOTH := true
 
+# FM Radio
+# The kernel driver exposes the Broadcom BCM4345C5 tuner through
+# /dev/radio0; the FMRadio application uses the libfmjni a6lte backend.
+TARGET_BOARD_HAS_BRCM_FM := true
+
+SOONG_CONFIG_NAMESPACES += libfmjni
+SOONG_CONFIG_libfmjni += vendor
+SOONG_CONFIG_libfmjni_vendor := a6lte
+
 # Kernel
 TARGET_KERNEL_CONFIG := exynos7870-a6lte_defconfig
 

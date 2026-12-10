@@ -1,0 +1,5 @@
+// libfmjni backend for the kernel Broadcom BCM43xx FM radio driver.
+filegroup {
+    name: "libfmjni-a6lte-srcs",
+    srcs: ["fmr_brcm.cpp"],
+}

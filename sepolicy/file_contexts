@@ -9,3 +9,6 @@
 # Fingerprint HAL
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.3-service\.a6lte u:object_r:hal_fingerprint_default_exec:s0
 
+
+# Kernel Broadcom FM radio device
+/dev/radio0                                             u:object_r:fm_radio_device:s0

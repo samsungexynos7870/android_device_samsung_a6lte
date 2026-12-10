@@ -137,6 +137,13 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
     $(DEVICE_PATH)/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
+# FM radio
+# The kernel driver exposes /dev/radio0; libfmjni provides the a6lte
+# userspace backend for the FMRadio application.
+PRODUCT_PACKAGES += \
+    FMRadio \
+    libfmjni
+
 # Properties
 -include $(DEVICE_PATH)/vendor_prop.mk
 
