@@ -206,9 +206,17 @@ static int bcmfm_soft_mute_tune(int fd, fm_softmute_tune_t *para)
 {
     int rssi = -128;
     int snr = 0;
+    uint32_t khz;
 
     if (para == NULL)
         return -ERR_INVALID_PARA;
+
+    /* para->freq is in 10 kHz units; the kernel ioctl takes kHz. */
+    khz = (uint32_t)para->freq * 10;
+    if (ioctl(fd, BCMFM_IOC_SET_FREQ, &khz) < 0) {
+        LOGE("%s: tune %u kHz: %s", __func__, khz, strerror(errno));
+        return -1;
+    }
 
     if (ioctl(fd, BCMFM_IOC_GET_RSSI, &rssi) < 0)
         return -1;
